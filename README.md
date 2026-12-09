@@ -7,6 +7,13 @@ Order alerts for VirtueMart stores on Joomla 5. When an order is created, or mov
 - Platform: Joomla 5 with VirtueMart 4.8.10 (captured on Joomla 5.4.7)
 - Author: Whats360, https://whats360.live
 
+- ## About
+
+- Website: https://whats360.live
+- Email: info@whats360.live
+- WhatsApp: +201030741766
+- Support: https://whats360.live/user/tickets
+
 | Where to go | Address |
 |---|---|
 | User guide, PDF, 20 pages | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.1/Whats360-Order-Alerts-for-VirtueMart-1.0.1-User-Guide.pdf |
