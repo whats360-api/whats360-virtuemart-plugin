@@ -143,6 +143,14 @@ This release is 1.0.1 and there is no finished feature in the code that is held 
 - **Not in this build, and not promised for a date:** automatic retry of a failed message. The HikaShop package in this family has it (a retry button on a failed row, a repeat-all button, and a scheduled pass that retries transport failures up to three times). The VirtueMart package does not, and a failure here is logged and left alone until the event fires again.
 - **Not in this build:** a bridge for any store other than VirtueMart. The HikaShop package covers HikaShop; J2Store, Phoca Cart and a generic bridge are documented there as planned, with no release behind them.
 
+**Planned for a later version of this package.** Every item below is a gap in 1.0.1, not a promise with a date:
+
+- **Send a failed message again.** A retry button on each failed row of the log, and an automatic retry when the connection to the service fails. The HikaShop package in this family already does both; this package does not, and a failure here waits until the event fires again.
+- **A separate message for the buyer.** Today one text goes to every number in Recipients, so sending the customer a confirmation means adding `{customer_phone}` and letting the customer read the shop's own wording. Planned: a second template per event, written for the customer and sent to the buyer automatically.
+- **A different recipient per event.** One number for sales, another for returns and refunds, instead of one list for all six events.
+- **Delivery status in the log.** The log says the service accepted the message. Planned: whether it reached the phone, so "sent" and "arrived" stop being the same word.
+- **Ready-made Arabic templates for every event.** The admin screens ship in Arabic today, but the messages do not: the Templates tab starts empty and the default text is English.
+
 If any of these matters to your shop, ask. Nothing in this list has a date.
 
 ## 5. Stability: what happens when things go wrong
