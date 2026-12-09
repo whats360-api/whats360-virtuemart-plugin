@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="package" method="upgrade">
 	<name>Whats360 Order Alerts for VirtueMart</name>
-	<packagename>pkg_whats360_vm_alerts</packagename>
+	<packagename>whats360_vm_alerts</packagename>
 	<author>Whats360</author>
 	<creationDate>2026-12-09</creationDate>
 	<copyright>(C) 2026 Whats360</copyright>

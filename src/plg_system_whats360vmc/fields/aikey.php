@@ -138,7 +138,7 @@ class JFormFieldAiKey extends FormField
 	 */
 	private function saved(): string
 	{
-		$plugin = PluginHelper::getPlugin('system', 'whats360');
+		$plugin = PluginHelper::getPlugin('system', 'whats360vmc');
 
 		if (!$plugin || empty($plugin->params)) {
 			return '';

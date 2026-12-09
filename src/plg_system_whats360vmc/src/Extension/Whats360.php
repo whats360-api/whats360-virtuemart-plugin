@@ -82,6 +82,71 @@ final class Whats360 extends CMSPlugin
 	private string $templateSource = '';
 
 	/**
+	 * Load the plugin's language file before anything is written to the log.
+	 *
+	 * The log stores the sentence a skip reason names, not the key. Without this
+	 * the owner reads PLG_SYSTEM_WHATS360VMC_SKIP_NO_TOKEN in the log, which is
+	 * the one place they look when a message did not arrive.
+	 *
+	 * @return  void
+	 *
+	 * @since   1.0.0
+	 */
+	private function ensureLanguage(): void
+	{
+		static $loaded = false;
+
+		if ($loaded)
+		{
+			return;
+		}
+
+		$loaded = true;
+
+		foreach ([JPATH_PLUGINS . '/system/whats360vmc', JPATH_ADMINISTRATOR, JPATH_SITE] as $base) {
+			try {
+				Factory::getLanguage()->load('plg_system_whats360vmc', $base);
+			} catch (\Throwable $e) {
+				// A missing language file must not stop an order.
+			}
+		}
+	}
+
+	/**
+	 * The sentence behind a language key, with a hard English fallback.
+	 *
+	 * A raw key in the log is worse than a sentence in the wrong language: the
+	 * owner reads the log to find out why a message did not arrive.
+	 *
+	 * @param   string  $key  Language key.
+	 *
+	 * @return  string
+	 *
+	 * @since   1.0.0
+	 */
+	private function skipReason(string $key): string
+	{
+		$text = Text::_($key);
+
+		if ($text !== $key) {
+			return $text;
+		}
+
+		$defaults = [
+			'PLG_SYSTEM_WHATS360VMC_SKIP_NO_TOKEN'        => 'Not sent: the API token is empty.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_NO_DEVICE'       => 'Not sent: the device (instance) is empty.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_NO_TOKEN_NO_DEVICE' => 'Not sent: the API token and the device are both empty.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_NO_HOOKURL'      => 'Not sent: the HookURL is empty.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_NO_RECIPIENTS'   => 'Not sent: no recipient number is set.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_EMPTY_TEMPLATE'  => 'Not sent: the message is empty.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_BAD_NUMBER'      => 'Not sent: the number is not valid. Use the international form, for example 201012345678, with no leading zero.',
+			'PLG_SYSTEM_WHATS360VMC_SKIP_ALREADY_SENT'    => 'Not sent: this message was already sent for this order.',
+		];
+
+		return $defaults[$key] ?? $key;
+	}
+
+	/**
 	 * The generic order event. Any store, component or template can raise it.
 	 *
 	 * A store adapter builds one plain array and fires this event; nothing in the
@@ -106,6 +171,8 @@ final class Whats360 extends CMSPlugin
 	 */
 	public function onWhats360VmOrderAlert($data = null): void
 	{
+		$this->ensureLanguage();
+
 		// Bridges dispatch this through the Joomla dispatcher, which hands the
 		// listener an event object; the legacy positional array is still accepted
 		// so an older bridge that fires the plain array keeps working.
@@ -266,19 +333,19 @@ final class Whats360 extends CMSPlugin
 		$missing = $this->sender()->missing();
 
 		if ($missing !== '') {
-			$this->writeLog($event, $orderId, '', 'skipped', 0, '', '', Text::_($missing));
+			$this->writeLog($event, $orderId, '', 'skipped', 0, '', '', $this->skipReason($missing));
 
 			return;
 		}
 
 		if ($numbers === []) {
-			$this->writeLog($event, $orderId, '', 'skipped', 0, '', '', Text::_('PLG_SYSTEM_WHATS360VMC_SKIP_NO_RECIPIENTS'));
+			$this->writeLog($event, $orderId, '', 'skipped', 0, '', '', $this->skipReason('PLG_SYSTEM_WHATS360VMC_SKIP_NO_RECIPIENTS'));
 
 			return;
 		}
 
 		if (trim($template) === '') {
-			$this->writeLog($event, $orderId, '', 'skipped', 0, '', '', Text::_('PLG_SYSTEM_WHATS360VMC_SKIP_EMPTY_TEMPLATE'));
+			$this->writeLog($event, $orderId, '', 'skipped', 0, '', '', $this->skipReason('PLG_SYSTEM_WHATS360VMC_SKIP_EMPTY_TEMPLATE'));
 
 			return;
 		}
@@ -290,7 +357,7 @@ final class Whats360 extends CMSPlugin
 			$jid = $this->toJid($number);
 
 			if ($jid === '') {
-				$this->writeLog($event, $orderId, (string) $number, 'skipped', 0, $message, '', Text::_('PLG_SYSTEM_WHATS360VMC_SKIP_BAD_NUMBER'));
+				$this->writeLog($event, $orderId, (string) $number, 'skipped', 0, $message, '', $this->skipReason('PLG_SYSTEM_WHATS360VMC_SKIP_BAD_NUMBER'));
 
 				continue;
 			}
@@ -301,14 +368,14 @@ final class Whats360 extends CMSPlugin
 			$lock = $this->lock($event, $orderId, $jid);
 
 			if ($lock['state'] === 'busy') {
-				$this->writeLog($event, $orderId, $jid, 'skipped', 0, $message, '', Text::_('PLG_SYSTEM_WHATS360VMC_SKIP_ALREADY_SENT'));
+				$this->writeLog($event, $orderId, $jid, 'skipped', 0, $message, '', $this->skipReason('PLG_SYSTEM_WHATS360VMC_SKIP_ALREADY_SENT'));
 
 				continue;
 			}
 
 			try {
 				if ($this->alreadyLogged($event, $orderId, $jid)) {
-					$this->writeLog($event, $orderId, $jid, 'skipped', 0, $message, '', Text::_('PLG_SYSTEM_WHATS360VMC_SKIP_ALREADY_SENT'));
+					$this->writeLog($event, $orderId, $jid, 'skipped', 0, $message, '', $this->skipReason('PLG_SYSTEM_WHATS360VMC_SKIP_ALREADY_SENT'));
 
 					continue;
 				}
@@ -492,6 +559,13 @@ final class Whats360 extends CMSPlugin
 
 		if (str_starts_with($digits, '00')) {
 			$digits = substr($digits, 2);
+		}
+
+		// A number typed in its local form ("01012345678") is not a WhatsApp
+		// address: stripping the trunk zero sends the message to a different
+		// account. Refusing it puts a clear reason in the log instead.
+		if (str_starts_with($digits, '0')) {
+			return '';
 		}
 
 		if (\strlen($digits) < 8) {
@@ -719,7 +793,11 @@ final class Whats360 extends CMSPlugin
 			return $this->modelList();
 		}
 
-		$mode     = $input->getCmd('mode', 'api') === 'hookurl' ? 'hookurl' : 'api';
+		// An empty box means "use what is saved", the same rule the save path
+		// follows: a test run from a screen whose boxes were never touched must
+		// test the settings that are actually stored.
+		$modeIn   = (string) $input->getCmd('mode', '');
+		$mode     = $modeIn === '' ? (string) $this->params->get('mode', 'api') : ($modeIn === 'hookurl' ? 'hookurl' : 'api');
 		$url      = trim((string) $input->getString('hook_url', ''));
 		$secret   = trim((string) $input->getString('hook_secret', ''));
 		$token    = trim((string) $input->getString('token', ''));
@@ -736,7 +814,21 @@ final class Whats360 extends CMSPlugin
 
 		$device   = trim((string) $input->getString('device', ''));
 		$base     = trim((string) $input->getString('base_url', ''));
-		$numbers  = array_values(array_filter(array_map('trim', preg_split('/[\s,;]+/', (string) $input->getString('recipients', '')))));
+		$numbersRaw = (string) $input->getString('recipients', '');
+
+		if ($device === '') {
+			$device = trim((string) $this->params->get('device', ''));
+		}
+
+		if ($base === '') {
+			$base = trim((string) $this->params->get('base_url', ''));
+		}
+
+		if (trim($numbersRaw) === '') {
+			$numbersRaw = (string) $this->params->get('recipients', '');
+		}
+
+		$numbers  = array_values(array_filter(array_map('trim', preg_split('/[\s,;]+/', $numbersRaw))));
 
 		if ($numbers === []) {
 			return ['ok' => false, 'headline' => Text::_('PLG_SYSTEM_WHATS360VMC_HOOKTEST_NEEDS_RECIPIENT'), 'body' => ''];
@@ -771,10 +863,35 @@ final class Whats360 extends CMSPlugin
 			]
 		);
 
-		$result = $sender->send(
-			$this->toJid((string) $numbers[0]),
-			Text::_('PLG_SYSTEM_WHATS360VMC_HOOKTEST_MESSAGE'),
-			Text::_('PLG_SYSTEM_WHATS360VMC_HOOKTEST_NAME')
+		$testText = (string) Text::_('PLG_SYSTEM_WHATS360VMC_HOOKTEST_MESSAGE');
+
+		if ($testText === 'PLG_SYSTEM_WHATS360VMC_HOOKTEST_MESSAGE' || trim($testText) === '') {
+			$testText = 'Test from Whats360 Order Alerts. If you can read this on WhatsApp, your setup works.';
+		}
+
+		$testName = (string) Text::_('PLG_SYSTEM_WHATS360VMC_HOOKTEST_NAME');
+
+		if ($testName === 'PLG_SYSTEM_WHATS360VMC_HOOKTEST_NAME') {
+			$testName = 'Whats360 Order Alerts';
+		}
+
+		$testJid = $this->toJid((string) $numbers[0]);
+
+		$result = $sender->send($testJid, $testText, $testName);
+
+		// A test send is a send: it goes in the same log as every order event, so
+		// the owner can see that it happened and can match the message in their
+		// phone to a row here. Without this, a test that reached the customer left
+		// no trace at all.
+		$this->writeLog(
+			'hooktest',
+			0,
+			$testJid,
+			$result['ok'] ? 'sent' : 'failed',
+			(int) $result['code'],
+			$testText,
+			(string) $result['raw'],
+			trim((string) $result['error'])
 		);
 
 		return [

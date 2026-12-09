@@ -216,7 +216,7 @@ class JFormFieldAiButton extends FormField
 	 */
 	private function pluginParams(): Registry
 	{
-		$plugin = PluginHelper::getPlugin('system', 'whats360');
+		$plugin = PluginHelper::getPlugin('system', 'whats360vmc');
 
 		return new Registry($plugin && !empty($plugin->params) ? $plugin->params : '{}');
 	}

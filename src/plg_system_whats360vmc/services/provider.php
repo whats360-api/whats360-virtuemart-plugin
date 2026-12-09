@@ -39,7 +39,7 @@ return new class () implements ServiceProviderInterface {
 		$container->set(
 			PluginInterface::class,
 			static function (Container $container) {
-				$plugin = new Whats360((array) PluginHelper::getPlugin('system', 'whats360'));
+				$plugin = new Whats360((array) PluginHelper::getPlugin('system', 'whats360vmc'));
 				$plugin->setApplication(Factory::getApplication());
 
 				return $plugin;
