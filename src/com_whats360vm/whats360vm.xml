@@ -8,7 +8,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>info@whats360.live</authorEmail>
 	<authorUrl>https://whats360.live</authorUrl>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<description>COM_WHATS360VM_XML_DESCRIPTION</description>
 	<namespace path="src">Whats360Vm\Component\Whats360Vm</namespace>
 
