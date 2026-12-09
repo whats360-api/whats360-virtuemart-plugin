@@ -1,0 +1,19 @@
+# Build output: the package ZIP and the archives built from src/ are attached to
+# GitHub Releases, never committed.
+*.zip
+/build/
+/dist/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local tooling
+node_modules/
+vendor/
+.env
+*.log

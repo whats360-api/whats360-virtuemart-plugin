@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>Whats360 Order Alerts for VirtueMart - bridge</name>
+	<author>Whats360</author>
+	<creationDate>2026-12-09</creationDate>
+	<copyright>(C) 2026 Whats360</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>info@whats360.live</authorEmail>
+	<authorUrl>https://whats360.live</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_WHATS360VMB_XML_DESCRIPTION</description>
+	<namespace path="src">Whats360\Plugin\System\Whats360Vmb</namespace>
+	<files>
+		<filename plugin="whats360vmb">whats360vmb.php</filename>
+		<folder>services</folder>
+		<folder>src</folder>
+	</files>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/en-GB.plg_system_whats360vmb.sys.ini</language>
+	</languages>
+</extension>
