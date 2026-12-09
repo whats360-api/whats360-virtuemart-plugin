@@ -477,7 +477,7 @@ The file on the release is the package exactly as it was tested. It is not rebui
 | `src/` | The package tree as it is built: the package manifest, `script.php`, the package language file, `plg_system_whats360vmc`, `plg_system_whats360vmb` and `com_whats360vm` |
 | `updates.xml` | The Joomla update feed served by GitHub Pages |
 | `license.html` | The licence page the update feed and the JED listing point at |
-| `pkg_whats360_vm_alerts-1.0.1.zip` | The released package, byte for byte |
+| `pkg_whats360_vm_alerts-1.0.1.zip` | The released package, byte for byte, is the v1.0.1 release asset, not a file in this repository: https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.1/pkg_whats360_vm_alerts-1.0.1.zip |
 | `LICENSE` | GNU General Public License version 2 or later |
 
 ## 18. Support
