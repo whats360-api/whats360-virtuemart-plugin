@@ -7,7 +7,7 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>support@whats360.live</authorEmail>
 	<authorUrl>https://whats360.live</authorUrl>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<description>PLG_SYSTEM_WHATS360VMC_XML_DESCRIPTION</description>
 	<namespace path="src">Whats360\Plugin\System\Whats360Vmc</namespace>
 	<scriptfile>script.php</scriptfile>
