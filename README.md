@@ -2,11 +2,13 @@
 
 Whats360 Order Alerts connects a Joomla site to your own Whats360 account and sends a chat message when VirtueMart creates an order or changes its status. It listens to the store's order events and never changes an order, a price or a status.
 
-Current version: **1.0.0**. Package name: `Whats360 Order Alerts for VirtueMart`, packagename `pkg_whats360_vm_alerts`.
+Current version: **1.0.0**. Package name: `Whats360 Order Alerts for VirtueMart`, packagename `whats360_vm_alerts`.
 
 ## Download
 
-No release is published yet. The package ZIP is in acceptance testing. When it passes, the file and its SHA-256 will be attached to the v1.0.0 GitHub Release.
+- This version, from the GitHub release: https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.0/pkg_whats360_vm_alerts-1.0.0.zip - 137,056 bytes, MD5 `c617fdff22a32736d2062c2122d3361d`, SHA-256 `1dd0f73c009fb68e283a30bcad7988ac161f42b10f84d9f8b2197bc95cae76d9`
+
+The file on the release is the package exactly as it was tested. It is not rebuilt for the release.
 
 ## What the package installs
 
@@ -46,6 +48,8 @@ No release is published yet. The package ZIP is in acceptance testing. When it p
 | Whats360 account | its API token and a device, or an Incoming webhook address in HookURL mode |
 | Access | a Joomla administrator who can install extensions and enable plugins |
 
+Tested on VirtueMart 4.8.10. No code path restricts it to a specific VirtueMart release.
+
 ## Install in short
 
 1. In Joomla open System, Install, Extensions, and upload the package ZIP.
@@ -62,7 +66,7 @@ This package installs on the same site as [Whats360 Order Alerts for Joomla (Hik
 
 | Version | Date | Status |
 |---|---|---|
-| 1.0.0 | December 9, 2026 | Built. In acceptance testing; no release published yet |
+| 1.0.0 | December 9, 2026 | Current. Published as GitHub Release v1.0.0 |
 
 ## Source layout
 
