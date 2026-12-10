@@ -2,7 +2,7 @@
 
 Order alerts for VirtueMart stores on Joomla 5. When an order is created, or moves to another status, the plugin sends one WhatsApp message from your own Whats360 account to the numbers you choose. Every attempt, and every reason an attempt was not made, is written to a log screen inside Joomla with the HTTP code and the service's own answer.
 
-- Current version: **1.0.1**, package `pkg_whats360_vm_alerts-1.0.1.zip`, 133,232 bytes, SHA-256 `f69c966a98e1cf2ad4e711e034d6e2347c0611d6bf94e3feaa15f2c537681579`
+- Current version: **1.0.2**, package `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip`, 132,186 bytes, SHA-256 `27620b7257457c095efae48664aaa9db757b0222eddefaf7da1f4d7baf39e4d8`
 - Licence: GNU General Public License v2 or later
 - Platform: Joomla 5 with VirtueMart 4.8.10 (captured on Joomla 5.4.7)
 - Author: Whats360, https://whats360.live
@@ -16,9 +16,8 @@ Support: https://whats360.live/user/tickets
 
 | Where to go | Address |
 |---|---|
-| User guide, PDF, 20 pages | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.1/Whats360-Order-Alerts-for-VirtueMart-1.0.1-User-Guide.pdf |
-| Download the package | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.1/pkg_whats360_vm_alerts-1.0.1.zip |
-| Release notes | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/tag/v1.0.1 |
+| Download the package | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.2/pkg_whats360_vm_alerts-1.0.2-42f065fa.zip |
+| Release notes | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/tag/v1.0.2 |
 | Update feed (Joomla reads this itself) | https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml |
 | Licence page | https://whats360-api.github.io/whats360-virtuemart-plugin/license.html |
 | Joomla Extensions Directory listing 18347 | https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ |
@@ -144,13 +143,13 @@ Place a small order in the shop, then open **Components**, **Whats360 Order Aler
 
 ## 4. What is coming next
 
-This release is 1.0.1 and there is no finished feature in the code that is held back for a later version. What is known:
+This release is 1.0.2 and there is no finished feature in the code that is held back for a later version. What is known:
 
-- **The update feed is live.** 1.0.1 is the first version that updates itself through Joomla, and the feed already serves 1.0.1. Future versions arrive the same way.
+- **The update feed is live.** 1.0.1 is the first version that updates itself through Joomla, and the feed already serves 1.0.2. Future versions arrive the same way.
 - **Not in this build, and not promised for a date:** automatic retry of a failed message. The HikaShop package in this family has it (a retry button on a failed row, a repeat-all button, and a scheduled pass that retries transport failures up to three times). The VirtueMart package does not, and a failure here is logged and left alone until the event fires again.
 - **Not in this build:** a bridge for any store other than VirtueMart. The HikaShop package covers HikaShop; J2Store, Phoca Cart and a generic bridge are documented there as planned, with no release behind them.
 
-**Planned for a later version of this package.** Every item below is a gap in 1.0.1, not a promise with a date:
+**Planned for a later version of this package.** Every item below is a gap in 1.0.2, not a promise with a date:
 
 - **Send a failed message again.** A retry button on each failed row of the log, and an automatic retry when the connection to the service fails. The HikaShop package in this family already does both; this package does not, and a failure here waits until the event fires again.
 - **A separate message for the buyer.** Today one text goes to every number in Recipients, so sending the customer a confirmation means adding `{customer_phone}` and letting the customer read the shop's own wording. Planned: a second template per event, written for the customer and sent to the buyer automatically.
@@ -162,7 +161,7 @@ If any of these matters to your shop, ask. Nothing in this list has a date.
 
 ## 5. Stability: what happens when things go wrong
 
-This is the part that decides whether you can trust the plugin on a live shop. Each answer below is what the 1.0.1 code does.
+This is the part that decides whether you can trust the plugin on a live shop. Each answer below is what the 1.0.2 code does.
 
 ### When the network drops or the service does not answer
 
@@ -228,7 +227,7 @@ Whats360 ships three plugins. They share the same settings shape, the same two w
 |---|---|---|---|
 | Whats360 Notifications for WordPress | WordPress 6.0 or later, with or without a store. WooCommerce, Easy Digital Downloads, SureCart, FluentCart, Ecwid, MemberPress, WP Simple Pay, Salla and Zid each get their own tab | https://github.com/whats360-api/whats360-wordpress-plugin | `notivane-order-alerts-1.1.7.zip` |
 | Whats360 Order Alerts for Joomla | Joomla 5 or 6 with HikaShop | https://github.com/whats360-api/whats360-joomla-plugin | `pkg_whats360_order_alerts-1.5.23.zip` |
-| Whats360 Order Alerts for VirtueMart (this repository) | Joomla 5 with VirtueMart | https://github.com/whats360-api/whats360-virtuemart-plugin | `pkg_whats360_vm_alerts-1.0.1.zip` |
+| Whats360 Order Alerts for VirtueMart (this repository) | Joomla 5 with VirtueMart | https://github.com/whats360-api/whats360-virtuemart-plugin | `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip` |
 
 **Which one to install**
 
@@ -259,12 +258,12 @@ Tested on VirtueMart 4.8.10. No code path restricts it to a specific VirtueMart 
 
 ## 8. What the package installs
 
-| Extension | Type | Version in 1.0.1 | What it is |
+| Extension | Type | Version in 1.0.2 | What it is |
 |---|---|---|---|
-| `pkg_whats360_vm_alerts` | package | 1.0.1 | Installs the three extensions below together and removes them together. It has no settings |
-| `plg_system_whats360vmc` | system plugin | 1.0.1 | The settings screen with its six tabs, the send path, the test button, the AI button and the log table |
-| `plg_system_whats360vmb` | VirtueMart bridge | 1.0.1 | Listens to VirtueMart order events and hands the order values to the system plugin. No settings of its own |
-| `com_whats360vm` | component | 1.0.1 | The **Message log** screen under Components. Read only |
+| `pkg_whats360_vm_alerts` | package | 1.0.2 | Installs the three extensions below together and removes them together. It has no settings |
+| `plg_system_whats360vmc` | system plugin | 1.0.2 | The settings screen with its six tabs, the send path, the test button, the AI button and the log table |
+| `plg_system_whats360vmb` | VirtueMart bridge | 1.0.2 | Listens to VirtueMart order events and hands the order values to the system plugin. No settings of its own |
+| `com_whats360vm` | component | 1.0.2 | The **Message log** screen under Components. Read only |
 
 The system plugin keeps its log in its own table, `#__whats360vm_order_alerts_log`. It never reads or writes the HikaShop package's table.
 
@@ -424,7 +423,7 @@ Write them exactly as printed, with the braces and in lower case.
 
 | Symptom | What it means | The fix |
 |---|---|---|
-| Orders arrive, nothing is sent, the log says the token is empty although a token is saved | An older build read every setting as its default | Install the 1.0.1 package over it |
+| Orders arrive, nothing is sent, the log says the token is empty although a token is saved | An older build read every setting as its default | Install the 1.0.2 package over it |
 | The token box looks empty after a reload | This is how it works: a saved secret is never sent back to the browser | Look at the line under the box. "A value is saved. Leave the box empty to keep it." is the proof |
 | The test button answers "Fill in the token and the device first" with the boxes empty | The saved values are empty too | Save the token and the device, then test again |
 | The test answers "The HookURL must start with https://." | HookURL mode with a link that is not https | Copy the link from the dashboard again |
@@ -436,9 +435,9 @@ Write them exactly as printed, with the braces and in lower case.
 | HTTP 404 | Usually a wrong service address, or a device that does not exist on the account | Check both |
 | HTTP 5xx | The service had a problem | The message was not sent; the next firing of that event will try again |
 | A skipped row says the message was already sent | The duplicate guard doing its job, for example an order that moved between C and U | Nothing to do |
-| Raw keys such as `SKIP_NO_TOKEN` in the log | An older build | Install 1.0.1 |
-| A local number was accepted and the service refused it | An older build turned it into an address the service rejects | Install 1.0.1, then use the international form |
-| The package answers "Uninstall: Missing manifest file" | An older build | Install 1.0.1, then uninstall |
+| Raw keys such as `SKIP_NO_TOKEN` in the log | An older build | Install 1.0.2 |
+| A local number was accepted and the service refused it | An older build turned it into an address the service rejects | Install 1.0.2, then use the international form |
+| The package answers "Uninstall: Missing manifest file" | An older build | Install 1.0.2, then uninstall |
 | `{order_total}` looks doubled | It is the order total as stored on the order, not the unit price | Not a defect |
 
 **Before you go live**
@@ -455,7 +454,7 @@ Write them exactly as printed, with the braces and in lower case.
 
 **Install.** System, Install, Extensions, upload the ZIP. The installer enables both plugins and says where to go next.
 
-**Upgrade.** From 1.0.1 the package declares an update server, `https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml`, so Joomla offers new versions under **System**, **Update**, **Extensions**, and counts them on the dashboard. The update installs over the old one as an upgrade: the three extensions are replaced in place and every setting stays exactly as it was, including the token, the device, the recipients, the switches, the message, every template, the AI key and every row in the Message log. No order is resent and no test message is sent by an update. If nothing appears, open **System**, **Update**, **Update Sites**, check the Whats360 entry is listed, press **Purge Cache**, and look again; a site that cannot reach the address can install the new ZIP by hand, which upgrades in place the same way. A site on an older build installs 1.0.1 by hand once.
+**Upgrade.** From 1.0.1 the package declares an update server, `https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml`, so Joomla offers new versions under **System**, **Update**, **Extensions**, and counts them on the dashboard. The update installs over the old one as an upgrade: the three extensions are replaced in place and every setting stays exactly as it was, including the token, the device, the recipients, the switches, the message, every template, the AI key and every row in the Message log. No order is resent and no test message is sent by an update. If nothing appears, open **System**, **Update**, **Update Sites**, check the Whats360 entry is listed, press **Purge Cache**, and look again; a site that cannot reach the address can install the new ZIP by hand, which upgrades in place the same way. A site on an older build installs 1.0.2 by hand once.
 
 **Uninstall.** System, Manage, Extensions, select the package and uninstall. The three extensions, the Components menu item, the files and the log table all go. The log rows go with the table, so take a backup first on a live shop.
 
@@ -465,6 +464,7 @@ GNU General Public License version 2 or later. The full text ships in the packag
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.0.2 | 10 December 2026 | Fixes the two buttons that did nothing: **Test the connection** and **Write a draft** now go through `com_ajax` as Joomla expects. The device list reads more than one shape of the service's answer, falls back to the raw answer when the shape is not recognised, and shows the service's own message on a 4xx. The manifests inside the package are 1.0.2. Package 132,186 bytes |
 | 1.0.1 | 9 December 2026 | Adds the Joomla update server, so the package updates itself from here on, and the installer removes the second update entry older builds registered for the plugin itself. No field, label, default or screen changed. Package 133,232 bytes |
 | 1.0.0 | 9 December 2026 | First release. Package 137,056 bytes |
 
@@ -477,7 +477,7 @@ The file on the release is the package exactly as it was tested. It is not rebui
 | `src/` | The package tree as it is built: the package manifest, `script.php`, the package language file, `plg_system_whats360vmc`, `plg_system_whats360vmb` and `com_whats360vm` |
 | `updates.xml` | The Joomla update feed served by GitHub Pages |
 | `license.html` | The licence page the update feed and the JED listing point at |
-| `pkg_whats360_vm_alerts-1.0.1.zip` | The released package, byte for byte, is the v1.0.1 release asset, not a file in this repository: https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.1/pkg_whats360_vm_alerts-1.0.1.zip |
+| `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip` | The released package, byte for byte, is the v1.0.2 release asset, not a file in this repository: https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.2/pkg_whats360_vm_alerts-1.0.2-42f065fa.zip |
 | `LICENSE` | GNU General Public License version 2 or later |
 
 ## 18. Support
