@@ -20,6 +20,7 @@ Order alerts for VirtueMart stores on Joomla 5. When an order is created, or mov
 |---|---|
 | Download the package | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.2/pkg_whats360_vm_alerts-1.0.2-42f065fa.zip |
 | دليل الاستخدام بالعربي، PDF في 30 صفحة (1.0.2) | https://github.com/whats360-api/whats360-virtuemart-plugin/blob/main/docs/Whats360-Order-Alerts-for-VirtueMart-1.0.2-ar.pdf |
+| Video walkthroughs (Arabic) | https://www.youtube.com/playlist?list=PLRrMPhe60YmI |
 | Release notes | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/tag/v1.0.2 |
 | Update feed (Joomla reads this itself) | https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml |
 | Licence page | https://whats360-api.github.io/whats360-virtuemart-plugin/license.html |
@@ -513,23 +514,22 @@ The product is Whats360 Order Alerts; Whats360 is also the messaging service it 
 
 ## 19. Frequently asked questions
 
-**Does the plugin send to the customer as well?**
-Only to the numbers typed in **Recipients**. To include the customer, put `{customer_phone}` on a line of its own in that box; the number then comes from the order.
+**Where is the log kept?**
 
-**Does it change an order, a price, a status or a customer record?**
-No. It reads the order and sends a message.
+**Components**, **Whats360 Order Alerts for VirtueMart**, **Message log**. It is the plugin's own table, `#__whats360vm_order_alerts_log`, and it never reads or writes the HikaShop package's table. Every attempt and every skip is a row, newest first, read only. The list shows the newest 100 rows; the four filters carry the count of the whole table. A test send is logged too, as event `hooktest` with order `0`.
 
-**Which versions does it run on?**
-Joomla 5 with VirtueMart 4.8.10, tested on Joomla 5.4.7. That is what the 1.0.2 build was tested on.
+**What does a `skipped` row mean, and when is one written?**
 
-**Will updating keep my settings and my log?**
-Yes. The update installs over the old one: the three extensions are replaced in place and every setting and every log row stays.
+A skip is written before any request is made, with a sentence that says why. The reasons are: a setting the send needs is empty (no recipient number, no token or device, an empty message, a number that is not valid), the lock for that order, event and number could not be taken, or the message was already sent for that order, event and number. An event whose switch is off is the one case that writes nothing at all.
 
-**What happens when the service does not answer?**
-The attempt is written to the log with the HTTP code and the service's own answer. This package has no automatic retry: the next message goes out when the next event fires.
+**How do I send a test message?**
 
-**Where do I get the token and the device?**
-From your Whats360 account: **Whats360 -> Developers (API)** for the token, and the devices list on the same dashboard for the device name.
+On the Plugin tab, press **Send a test and show the answer**. It sends one real message through the path selected on the screen, using the values on the screen, and prints exactly what came back. Nothing is saved by testing. It needs a recipient number first, and in Direct API mode it also needs the token and the device.
 
-**Where does Joomla look for updates?**
-At https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml. If nothing shows up, purge the cache under **System, Update, Update Sites**.
+**In HookURL mode, what does the log show when the link answers 200 but no message went out?**
+
+The row keeps that HTTP code and the link's own answer in **Their answer**. A receiving link with no webhook behind it answers 200 and produces no message, and a 200 alone cannot tell you which of the two you have: that is what the test button is for. One more rule worth knowing: a row with status `failed` and a 2xx code counts as sent for that order, event and number, so a second attempt is skipped rather than sending a duplicate.
+
+**How does the plugin learn about a new version?**
+
+The package manifest declares an update server, `updateservers` in `pkg_whats360_vm_alerts.xml`, pointing at https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml. Joomla reads that feed and offers the new version under **System**, **Update**, **Extensions**.
