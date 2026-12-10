@@ -2,7 +2,7 @@
 
 Order alerts for VirtueMart stores on Joomla 5. When an order is created, or moves to another status, the plugin sends one WhatsApp message from your own Whats360 account to the numbers you choose. Every attempt, and every reason an attempt was not made, is written to a log screen inside Joomla with the HTTP code and the service's own answer.
 
-- Current version: **1.0.2**, package `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip`, 132,186 bytes, SHA-256 `27620b7257457c095efae48664aaa9db757b0222eddefaf7da1f4d7baf39e4d8`
+- Current version: **1.0.2**, package `pkg_whats360_vm_alerts-1.0.2.zip`, 132,186 bytes, SHA-256 `27620b7257457c095efae48664aaa9db757b0222eddefaf7da1f4d7baf39e4d8`. The file is served from GitHub Pages: https://whats360-api.github.io/whats360-virtuemart-plugin/pkg_whats360_vm_alerts-1.0.2.zip. The asset on GitHub Release v1.0.2 is the same bytes under the name `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip`
 - Licence: GNU General Public License v2 or later
 - Platform: Joomla 5 with VirtueMart 4.8.10 (captured on Joomla 5.4.7)
 - Author: Whats360, https://whats360.live
