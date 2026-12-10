@@ -5,6 +5,7 @@
 		<description>Sends a chat message to the shop owner when VirtueMart creates an order or changes its status, through the Whats360 messaging service, and shows every attempt on a log screen. An optional AI button writes the message text with Google Gemini from the order situation, a tone and a language, using your own API key; it only fills the message field and never sends anything.</description>
 		<element>pkg_whats360_vm_alerts</element>
 		<type>package</type>
+		<client>site</client>
 		<version>1.0.1</version>
 		<infourl title="Whats360 Order Alerts for VirtueMart">https://whats360-api.github.io/whats360-virtuemart-plugin/license.html</infourl>
 		<downloads>
