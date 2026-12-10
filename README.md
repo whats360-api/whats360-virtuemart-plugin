@@ -9,12 +9,12 @@ Order alerts for VirtueMart stores on Joomla 5. When an order is created, or mov
 
 ## About
 
-Website: https://whats360.live
-Product page: https://affiegy.com/whats360-plugins/virtuemart/
-Joomla Extensions Directory listing 18347: https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ - version 1.0.2, last updated 10 December 2026
-Email: info@whats360.live
-WhatsApp: +201030741766
-Support: https://whats360.live/user/tickets
+- Website: https://whats360.live
+- Product page: https://affiegy.com/whats360-plugins/virtuemart/
+- Joomla Extensions Directory listing 18347: https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ - version 1.0.2, last updated 10 December 2026
+- Email: info@whats360.live
+- WhatsApp: +201030741766
+- Support: https://whats360.live/user/tickets
 
 | Where to go | Address |
 |---|---|
