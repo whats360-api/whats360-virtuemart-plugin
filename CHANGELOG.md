@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 Dates are the dates recorded for the build or the upload. Where no date is recorded, this file says so.
 
+## [1.0.2] - December 10, 2026
+
+The two buttons that did nothing now work, and the device list copes with more than one answer.
+
+### Fixed
+- **Test the connection** and **Write a draft** sent their request in a way Joomla does not route, so pressing either one answered an empty page and nothing happened. The request now goes through `com_ajax` as Joomla expects, and both buttons act.
+- The device list now reads more than one shape of the service's answer, falls back to the raw answer when the shape is not recognised, and shows the service's own message on a 4xx instead of a generic error.
+
+### Changed
+- The manifests inside the package are 1.0.2.
+
+### Package
+- File `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip`, 132,186 bytes, SHA-256 `27620b7257457c095efae48664aaa9db757b0222eddefaf7da1f4d7baf39e4d8`.
+
 ## [1.0.1] - December 9, 2026
 
 The package learns to update itself, and the installer cleans up after the build that could not.
