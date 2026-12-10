@@ -23,7 +23,7 @@ Support: https://whats360.live/user/tickets
 | Licence page | https://whats360-api.github.io/whats360-virtuemart-plugin/license.html |
 | Joomla Extensions Directory listing 18347 | https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ |
 
-The JED listing was submitted on 9 December 2026 and is pending screening, so the page above shows nothing to the public yet. The directory entry is not needed to install the plugin: the ZIP on the release is the whole product.
+The JED listing is public: the page above loads and offers v1.0.1 to download. The directory entry is not needed to install the plugin: the ZIP on the release is the whole product.
 
 ---
 
