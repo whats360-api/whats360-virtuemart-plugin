@@ -10,6 +10,8 @@ Order alerts for VirtueMart stores on Joomla 5. When an order is created, or mov
 ## About
 
 Website: https://whats360.live
+Product page: https://affiegy.com/whats360-plugins/virtuemart/
+Joomla Extensions Directory listing 18347: https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ - version 1.0.2, last updated 10 December 2026
 Email: info@whats360.live
 WhatsApp: +201030741766
 Support: https://whats360.live/user/tickets
@@ -17,12 +19,25 @@ Support: https://whats360.live/user/tickets
 | Where to go | Address |
 |---|---|
 | Download the package | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.2/pkg_whats360_vm_alerts-1.0.2-42f065fa.zip |
+| دليل الاستخدام بالعربي، PDF في 30 صفحة (1.0.2) | https://github.com/whats360-api/whats360-virtuemart-plugin/blob/main/docs/Whats360-Order-Alerts-for-VirtueMart-1.0.2-ar.pdf |
 | Release notes | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/tag/v1.0.2 |
 | Update feed (Joomla reads this itself) | https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml |
 | Licence page | https://whats360-api.github.io/whats360-virtuemart-plugin/license.html |
 | Joomla Extensions Directory listing 18347 | https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ |
 
 The JED listing is public: the page above loads and offers v1.0.2 to download. The directory entry is not needed to install the plugin: the ZIP on the release is the whole product.
+
+The JED page is updated by hand from the author's account, not by the release, so its version and its download link are refreshed each time a new version is published.
+
+## Screenshots
+
+Real screens of the plugin on a Joomla 5 site, the same figures the 1.0.2 user guide uses.
+
+| Settings tab (Plugin) | Templates tab |
+|---|---|
+| ![The Plugin tab: service address, transport, token, device and the test button](docs/screenshots/virtuemart-settings-tab.png) | ![The Templates tab: one message per order event, per language](docs/screenshots/virtuemart-templates-tab.png) |
+
+![The message log: every attempt with its event, order, recipient, status, HTTP code, message, reason and the service's answer](docs/screenshots/virtuemart-message-log.png)
 
 ---
 
@@ -221,22 +236,26 @@ Nothing else about the order is skipped: the store keeps working, the order is s
 
 ## 6. The Whats360 plugin family
 
-Whats360 ships three plugins. They share the same settings shape, the same two ways to send, the same log screen and the same rules about sending twice. What differs is the store each one talks to.
+Whats360 ships five plugins. They share the same settings shape, the same two ways to send, the same log screen and the same rules about sending twice. What differs is the store each one talks to.
 
 | Plugin | Platform and store | Repository | Package |
 |---|---|---|---|
-| Whats360 Notifications for WordPress | WordPress 6.0 or later, with or without a store. WooCommerce, Easy Digital Downloads, SureCart, FluentCart, Ecwid, MemberPress, WP Simple Pay, Salla and Zid each get their own tab | https://github.com/whats360-api/whats360-wordpress-plugin | `notivane-order-alerts-1.1.7.zip` |
+| Whats360 Notifications for WordPress | WordPress 6.0 or later, with or without a store. WooCommerce, Easy Digital Downloads, SureCart, FluentCart, Ecwid, MemberPress, WP Simple Pay, Salla and Zid each get their own tab | https://github.com/whats360-api/whats360-wordpress-plugin | `notivane-order-alerts-1.1.10.zip` |
 | Whats360 Order Alerts for Joomla | Joomla 5 or 6 with HikaShop | https://github.com/whats360-api/whats360-joomla-plugin | `pkg_whats360_order_alerts-1.5.23.zip` |
 | Whats360 Order Alerts for VirtueMart (this repository) | Joomla 5 with VirtueMart | https://github.com/whats360-api/whats360-virtuemart-plugin | `pkg_whats360_vm_alerts-1.0.2-42f065fa.zip` |
+| Whats360 Order Alerts for J2Commerce | Joomla 6 with J2Commerce | https://github.com/whats360-api/whats360-j2commerce-plugin | `pkg_whats360_j2c_alerts-1.0.1.zip` |
+| Whats360 Order Alerts for Phoca Cart | Joomla 6 with Phoca Cart | https://github.com/whats360-api/whats360-phocacart-plugin | `pkg_whats360_pc_alerts-1.0.0-46dd2fd6.zip` |
 
 **Which one to install**
 
 - A WordPress site: the WordPress plugin. It is the only one that also sends site events (new post, comment, user) and the only one with manual sends and campaigns.
 - A Joomla site running HikaShop: the Joomla package. It has the HikaShop bridge, and it also carries automatic retry of failed messages.
 - A Joomla site running VirtueMart: this package. It has the VirtueMart bridge.
+- A Joomla site running J2Commerce: the J2Commerce package, on Joomla 6. It has the J2Commerce bridge.
+- A Joomla site running Phoca Cart: the Phoca Cart package, on Joomla 6. It has the Phoca Cart bridge.
 - A Joomla site running both stores: install both Joomla packages. They install as separate extensions with separate settings and separate log tables, and they were tested side by side on the same Joomla 5 site.
 
-**What all three share**
+**What all five share**
 
 - Messages go out from a device on your own Whats360 account, so the recipient sees a number they may already know.
 - Two transports: the Direct API with a token and a device, or a HookURL from an Incoming webhook.
@@ -491,3 +510,26 @@ The file on the release is the package exactly as it was tested. It is not rebui
 - The WordPress plugin in this family: https://github.com/whats360-api/whats360-wordpress-plugin
 
 The product is Whats360 Order Alerts; Whats360 is also the messaging service it sends through.
+
+## 19. Frequently asked questions
+
+**Does the plugin send to the customer as well?**
+Only to the numbers typed in **Recipients**. To include the customer, put `{customer_phone}` on a line of its own in that box; the number then comes from the order.
+
+**Does it change an order, a price, a status or a customer record?**
+No. It reads the order and sends a message.
+
+**Which versions does it run on?**
+Joomla 5 with VirtueMart 4.8.10, tested on Joomla 5.4.7. That is what the 1.0.2 build was tested on.
+
+**Will updating keep my settings and my log?**
+Yes. The update installs over the old one: the three extensions are replaced in place and every setting and every log row stays.
+
+**What happens when the service does not answer?**
+The attempt is written to the log with the HTTP code and the service's own answer. This package has no automatic retry: the next message goes out when the next event fires.
+
+**Where do I get the token and the device?**
+From your Whats360 account: **Whats360 -> Developers (API)** for the token, and the devices list on the same dashboard for the device name.
+
+**Where does Joomla look for updates?**
+At https://whats360-api.github.io/whats360-virtuemart-plugin/updates.xml. If nothing shows up, purge the cache under **System, Update, Update Sites**.
