@@ -112,7 +112,7 @@ final class Api
 	 * Send one text message.
 	 *
 	 * @param   string  $device   Device (instance) identifier.
-	 * @param   string  $jid      Recipient as 201234567890@s.whatsapp.net.
+	 * @param   string  $jid      Recipient as 201030741766@s.whatsapp.net.
 	 * @param   string  $message  Message text.
 	 *
 	 * @return  array<string, mixed>
@@ -129,7 +129,7 @@ final class Api
 	 *
 	 * @param   string  $kind      image, video, audio or doc.
 	 * @param   string  $device    Device identifier.
-	 * @param   string  $jid       Recipient as 201234567890@s.whatsapp.net.
+	 * @param   string  $jid       Recipient as 201030741766@s.whatsapp.net.
 	 * @param   string  $url       Public URL of the file.
 	 * @param   string  $caption   Caption, where the kind takes one.
 	 *
