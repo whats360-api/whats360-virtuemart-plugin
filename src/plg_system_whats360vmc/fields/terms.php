@@ -67,7 +67,7 @@ class JFormFieldTerms extends FormField
 		}
 
 		$html .= '<li><a href="' . htmlspecialchars(Terms::whatsapp(), ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener">'
-			. Text::_('PLG_SYSTEM_WHATS360VMC_TERMS_SUPPORT_WHATSAPP') . '</a>: 201234567890</li>';
+			. Text::_('PLG_SYSTEM_WHATS360VMC_TERMS_SUPPORT_WHATSAPP') . '</a>: 201030741766</li>';
 		$html .= '</ul></div>';
 
 		return $html;
