@@ -186,7 +186,7 @@ class JFormFieldGuide extends FormField
 		}
 
 		$links[Text::_('PLG_SYSTEM_WHATS360VMC_TERMS_SUPPORT_WHATSAPP')] = [
-			'text' => 'wa.me/201234567890',
+			'text' => 'wa.me/201030741766',
 			'url'  => Terms::whatsapp(),
 		];
 
