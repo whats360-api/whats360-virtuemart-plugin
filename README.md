@@ -13,7 +13,7 @@ Order alerts for VirtueMart stores on Joomla 5. When an order is created, or mov
 - Product page: https://affiegy.com/whats360-plugins/virtuemart/
 - Joomla Extensions Directory listing 18347: https://extensions.joomla.org/extension/extension-specific/virtuemart-extensions/whats360-order-alerts-for-virtuemart/ - version 1.0.2, last updated 10 December 2026
 - Email: info@whats360.live
-- WhatsApp: +201030741766
+- WhatsApp: +201234567890
 - Support: https://whats360.live/user/tickets
 
 | Where to go | Address |
@@ -209,7 +209,7 @@ Consequences worth knowing:
 
 **Logged, always:**
 
-- Every attempt, with the event, the order id, the recipient address in the form `201030741766@s.whatsapp.net`, the status, the HTTP code, the exact text that was sent and the service's answer verbatim.
+- Every attempt, with the event, the order id, the recipient address in the form `201234567890@s.whatsapp.net`, the status, the HTTP code, the exact text that was sent and the service's answer verbatim.
 - Every skip, with the sentence that says why, before any request is made.
 - The test button, as event `hooktest` with order `0`.
 
@@ -377,7 +377,7 @@ Seven short paragraphs, read only: the GPL licence, what the plugin does and doe
 
 ### The Guide tab
 
-Each tab's steps in a few lines, the payment methods block, and the support links: your account panel, the walkthrough of the panel, the full playlist, a ticket from inside your account, and WhatsApp support on 201030741766.
+Each tab's steps in a few lines, the payment methods block, and the support links: your account panel, the walkthrough of the panel, the full playlist, a ticket from inside your account, and WhatsApp support on 201234567890.
 
 ## 11. The six events, and the VirtueMart statuses
 
@@ -428,7 +428,7 @@ Write them exactly as printed, with the braces and in lower case.
 | When | The date and time the row was written, in the site's timezone. That is the time of the attempt, not the time of the order |
 | Event | `order_created`, `order_confirmed`, `order_shipped`, `order_delivered`, `order_cancelled`, `order_refunded`, or `hooktest` for the test button |
 | Order | The VirtueMart order id. `0` on a test row |
-| Recipient | The WhatsApp address the message went to, in the form `201030741766@s.whatsapp.net`. Empty when the row was skipped before a number was reached |
+| Recipient | The WhatsApp address the message went to, in the form `201234567890@s.whatsapp.net`. Empty when the row was skipped before a number was reached |
 | Status | `sent`, `failed` or `skipped` |
 | HTTP | The code the service answered with. `0` means no answer arrived at all |
 | Message | The exact text that was sent, or would have been sent |
@@ -506,7 +506,7 @@ The file on the release is the package exactly as it was tested. It is not rebui
 
 - Account and dashboard: https://whats360.live/user/
 - Open a ticket: https://whats360.live/user/tickets
-- WhatsApp support: 201030741766 (https://wa.me/201030741766)
+- WhatsApp support: 201234567890 (https://wa.me/201234567890)
 - Whats360 terms: https://affiegy.com/whats360-terms/
 - Whats360 privacy policy: https://whats360.live/privacy
 - The HikaShop package in this family: https://github.com/whats360-api/whats360-joomla-plugin
