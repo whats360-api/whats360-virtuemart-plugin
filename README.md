@@ -21,6 +21,7 @@ Order alerts for VirtueMart stores on Joomla 5. When an order is created, or mov
 | Download the package | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/download/v1.0.2/pkg_whats360_vm_alerts-1.0.2-42f065fa.zip |
 | دليل الاستخدام بالعربي، PDF في 30 صفحة (1.0.2) | https://github.com/whats360-api/whats360-virtuemart-plugin/blob/main/docs/2-Whats360-Order-Alerts-for-VirtueMart-1.0.2-ar.pdf |
 | دليل الاستخدام بالعربي، نسخة نصية قابلة للتعديل | [docs/ar/GUIDE.md](docs/ar/GUIDE.md) |
+| English user guide, editable text | [docs/en/GUIDE.md](docs/en/GUIDE.md) |
 | JED listing text, English and العربية | [docs/LISTING.md](docs/LISTING.md) |
 | Video walkthroughs (Arabic) | https://www.youtube.com/playlist?list=PLRrMPhe60YmI |
 | Release notes | https://github.com/whats360-api/whats360-virtuemart-plugin/releases/tag/v1.0.2 |
